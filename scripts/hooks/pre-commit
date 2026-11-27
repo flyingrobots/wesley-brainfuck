@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Formatting and lints must pass before a commit.
+set -euo pipefail
+cargo fmt --check
+cargo clippy --all-targets --locked --quiet

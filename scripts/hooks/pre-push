@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Tests must pass before a push.
+set -euo pipefail
+cargo test --locked --quiet

@@ -1,0 +1,9 @@
+/target
+**/*.rs.bk
+
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+.obsidian/
+.claude/

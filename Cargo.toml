@@ -1,0 +1,33 @@
+[package]
+name = "wesley-brainfuck"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "A deliberately impractical external generator: Wesley IR in, Brainfuck out, with verified provenance."
+license = "Apache-2.0"
+repository = "https://github.com/flyingrobots/wesley-brainfuck"
+readme = "README.md"
+keywords = ["wesley", "graphql", "brainfuck", "codegen"]
+categories = ["development-tools", "command-line-utilities"]
+publish = false
+
+[dependencies]
+# Pinned to the Wesley commit that removed Weslaw (flyingrobots/wesley#877),
+# because ExtensionGenerationInputV1::new lost its Law IR parameter there.
+# Switch to a crates.io version once a wesley-core release includes it.
+wesley-core = { git = "https://github.com/flyingrobots/wesley", rev = "383b679f0921b3eeeba45b21e9c9b0a6aa4521f4", default-features = false }
+
+[lints.rust]
+warnings = "deny"
+unsafe_code = "forbid"
+missing_docs = "deny"
+unused_qualifications = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+nursery = { level = "deny", priority = -1 }
+cargo = { level = "deny", priority = -1 }
+# wesley-core's own dependency tree carries two versions of syn, thiserror and
+# hashbrown. This crate cannot change that, so the duplicate check is off.
+multiple_crate_versions = "allow"
